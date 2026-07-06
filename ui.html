@@ -1,0 +1,159 @@
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+  }
+
+  body {
+    padding: 16px;
+    color: #333;
+  }
+
+  h2 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  p {
+    color: #666;
+    margin-bottom: 16px;
+  }
+
+  label {
+    color: #333;
+    font-weight: 500;
+  }
+
+  /* Dropdown */
+  select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background: #fff;
+    color: #333;
+    font-size: 13px;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23333' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+
+  select:hover {
+    border-color: #ccc;
+  }
+
+  select:focus {
+    outline: none;
+    border-color: #333;
+  }
+
+  /* Radio buttons */
+  .radio-group {
+    display: flex;
+    gap: 16px;
+    margin-top: 6px;
+  }
+
+  .radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+
+  /* Buttons */
+  .button-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  button {
+    flex: 1;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+
+  button:hover {
+    opacity: 0.85;
+  }
+
+  button#highlight {
+    background: #2c3340;
+    color: #fff;
+    border: none;
+  }
+
+  button#cancel {
+    background: #fff;
+    color: #2c3340;
+    border: 2px solid #2c3340;
+  }
+
+  .field {
+    margin-bottom: 14px;
+  }
+
+  .field-label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #666;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+</style>
+
+<h2>Code Syntax Highlighter</h2>
+<p>Select a text node containing code and choose your options.</p>
+
+<div class="field">
+  <span class="field-label">Language</span>
+  <select id="language">
+    <option value="auto">Auto-detect</option>
+    <option value="javascript">JavaScript / TypeScript</option>
+    <option value="python">Python</option>
+    <option value="sql">SQL</option>
+    <option value="java">Java</option>
+    <option value="css">CSS</option>
+  </select>
+</div>
+
+<div class="field">
+  <span class="field-label">Theme</span>
+  <div class="radio-group">
+    <label><input type="radio" id="light" name="theme" value="light" checked> Light</label>
+    <label><input type="radio" id="dark" name="theme" value="dark"> Dark</label>
+  </div>
+</div>
+
+<div class="button-row">
+  <button id="highlight">Highlight Code</button>
+  <button id="cancel">Cancel</button>
+</div>
+
+<script>
+document.getElementById('highlight').onclick = () => {
+  const darkMode = document.getElementById('dark').checked;
+  const language = document.getElementById('language').value;
+  parent.postMessage({ pluginMessage: { type: 'highlight-code', darkMode, language } }, '*');
+}
+
+document.getElementById('cancel').onclick = () => {
+  parent.postMessage({ pluginMessage: { type: 'cancel' } }, '*');
+}
+</script>
